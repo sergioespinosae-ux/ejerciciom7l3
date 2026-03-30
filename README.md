@@ -155,3 +155,6 @@ Los tests se ubican en `tests/unit/` y usan **Jest** con **@vue/test-utils**.
 
 Test incluido:
 - ✅ `HelloWorld.vue` — verifica que renderiza la prop `msg` correctamente
+
+
+https://github.com/sergioespinosae-ux/ejerciciom7l3
