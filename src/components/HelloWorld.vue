@@ -1,35 +1,24 @@
 <template>
   <div class="hello">
     <h1>{{ msg }}</h1>
-    <p>
-      For a guide and recipes on how to configure / customize this project,<br>
-      check out the
-      <a href="https://cli.vuejs.org" target="_blank" rel="noopener">vue-cli documentation</a>.
-    </p>
-    <h3>Installed CLI Plugins</h3>
-    <ul>
-      <li><a href="https://github.com/vuejs/vue-cli/tree/dev/packages/%40vue/cli-plugin-babel" target="_blank" rel="noopener">babel</a></li>
-      <li><a href="https://github.com/vuejs/vue-cli/tree/dev/packages/%40vue/cli-plugin-router" target="_blank" rel="noopener">router</a></li>
-      <li><a href="https://github.com/vuejs/vue-cli/tree/dev/packages/%40vue/cli-plugin-vuex" target="_blank" rel="noopener">vuex</a></li>
-      <li><a href="https://github.com/vuejs/vue-cli/tree/dev/packages/%40vue/cli-plugin-eslint" target="_blank" rel="noopener">eslint</a></li>
-      <li><a href="https://github.com/vuejs/vue-cli/tree/dev/packages/%40vue/cli-plugin-unit-jest" target="_blank" rel="noopener">unit-jest</a></li>
-    </ul>
-    <h3>Essential Links</h3>
-    <ul>
-      <li><a href="https://vuejs.org" target="_blank" rel="noopener">Core Docs</a></li>
-      <li><a href="https://forum.vuejs.org" target="_blank" rel="noopener">Forum</a></li>
-      <li><a href="https://chat.vuejs.org" target="_blank" rel="noopener">Community Chat</a></li>
-      <li><a href="https://twitter.com/vuejs" target="_blank" rel="noopener">Twitter</a></li>
-      <li><a href="https://news.vuejs.org" target="_blank" rel="noopener">News</a></li>
-    </ul>
-    <h3>Ecosystem</h3>
-    <ul>
-      <li><a href="https://router.vuejs.org" target="_blank" rel="noopener">vue-router</a></li>
-      <li><a href="https://vuex.vuejs.org" target="_blank" rel="noopener">vuex</a></li>
-      <li><a href="https://github.com/vuejs/vue-devtools#vue-devtools" target="_blank" rel="noopener">vue-devtools</a></li>
-      <li><a href="https://vue-loader.vuejs.org" target="_blank" rel="noopener">vue-loader</a></li>
-      <li><a href="https://github.com/vuejs/awesome-vue" target="_blank" rel="noopener">awesome-vue</a></li>
-    </ul>
+    <p class="subtitle">Aplicación de gestión con Vue 3, Vuex y Vue Router</p>
+
+    <div class="info-grid">
+      <div class="card">
+        <h3>🔐 Autenticación</h3>
+        <p>Login seguro con Vuex. Usa <code>admin / 123</code> para entrar.</p>
+      </div>
+      <div class="card">
+        <h3>📋 Dashboard</h3>
+        <p>Visualiza frameworks desde una API REST con <code>json-server</code>.</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ Rutas Protegidas</h3>
+        <p>Navigation Guards redirigen al login si no hay sesión activa.</p>
+      </div>
+    </div>
+
+    <a href="/login" class="btn">Ir al Login →</a>
   </div>
 </template>
 
@@ -42,20 +31,64 @@ export default {
 }
 </script>
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
 <style scoped>
-h3 {
-  margin: 40px 0 0;
+.hello {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+  font-family: Arial, sans-serif;
 }
-ul {
-  list-style-type: none;
-  padding: 0;
+h1 {
+  color: #2c3e50;
+  margin-bottom: 8px;
 }
-li {
+.subtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+.info-grid {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.card {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px 20px;
+  width: 180px;
+  text-align: left;
+}
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1em;
+  color: #2c3e50;
+}
+.card p {
+  margin: 0;
+  font-size: 0.85em;
+  color: #555;
+}
+code {
+  background: #eee;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+.btn {
   display: inline-block;
-  margin: 0 10px;
+  padding: 10px 24px;
+  background-color: #42b983;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background-color 0.2s;
 }
-a {
-  color: #42b983;
+.btn:hover {
+  background-color: #369f6e;
 }
 </style>

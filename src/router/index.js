@@ -1,25 +1,43 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import store from '../store'; // Importamos el store para revisar la sesión
+import AppLogin from '../components/AppLogin.vue';
+import UserDashboard from '../components/UserDashboard.vue';
 
 const routes = [
   {
     path: '/',
-    name: 'home',
-    component: HomeView
+    redirect: '/login'
   },
   {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
+    path: '/login',
+    name: 'Login',
+    component: AppLogin
+  },
+  {
+    path: '/dashboard',
+    name: 'Dashboard',
+    component: UserDashboard,
+    // Marcamos esta ruta como protegida
+    meta: { requiresAuth: true }
   }
-]
+];
 
 const router = createRouter({
-  history: createWebHistory(process.env.BASE_URL),
+  history: createWebHistory(),
   routes
-})
+});
 
-export default router
+// GUARD GLOBAL: Se ejecuta antes de cada navegación
+router.beforeEach((to, from, next) => {
+  // Accedemos al estado del módulo 'auth'
+  const isAuthenticated = store.state.auth.auth;
+
+  // Si la ruta requiere auth y el usuario no está logueado
+  if (to.matched.some(record => record.meta.requiresAuth) && !isAuthenticated) {
+    next('/login'); // Redirigir al Login
+  } else {
+    next(); // Permitir el acceso
+  }
+});
+
+export default router;

@@ -1,0 +1,25 @@
+{
+  "frameworks": [
+    {
+      "id": 1,
+      "nombre": "Vue.js",
+      "version": "3.4",
+      "tipo": "Front-End",
+      "descripcion": "El framework progresivo."
+    },
+    {
+      "id": 2,
+      "nombre": "React",
+      "version": "18.2",
+      "tipo": "Front-End",
+      "descripcion": "Librería basada en componentes."
+    },
+    {
+      "id": 3,
+      "nombre": "Angular",
+      "version": "17.0",
+      "tipo": "Front-End",
+      "descripcion": "Plataforma de desarrollo empresarial."
+    }
+  ]
+}
